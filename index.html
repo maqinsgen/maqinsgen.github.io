@@ -1,762 +1,359 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>马庆森的个人主页</title>
-    <!-- 引入AOS动画库的CSS -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <!-- 引入Font Awesome图标库 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        /* --- 全局样式 --- */
-        :root {
-            --primary-color: #00bfff; /* 主题色：深天蓝 */
-            --background-color: #121212; /* 背景色：深邃黑 */
-            --text-color: #e0e0e0; /* 主要文字颜色 */
-            --card-bg-color: #1e1e1e; /* 卡片背景色 */
-            --border-color: #333;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', 'Helvetica Neue', 'Hiragino Sans GB', 'WenQuanYi Micro Hei', 'Microsoft Yahei', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--background-color);
-            color: var(--text-color);
-            overflow-x: hidden;
-        }
-
-        /* --- 导航栏 --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 15px 5%;
-            background-color: rgba(18, 18, 18, 0.8);
-            backdrop-filter: blur(10px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-            box-sizing: border-box;
-        }
-
-        nav .logo {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-        
-        .nav-links {
-            display: flex;
-            align-items: center;
-        }
-
-        nav ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-        }
-
-        nav ul li {
-            margin-left: 30px;
-        }
-
-        nav ul li a {
-            color: var(--text-color);
-            text-decoration: none;
-            font-size: 1em;
-            transition: color 0.3s ease;
-        }
-
-        nav ul li a:hover {
-            color: var(--primary-color);
-        }
-        
-        /* 语言切换按钮 */
-        .lang-switcher {
-            margin-left: 40px;
-            font-size: 0.9em;
-            cursor: pointer;
-        }
-        .lang-switcher span {
-            color: #aaa;
-            transition: color 0.3s ease;
-        }
-        .lang-switcher span.active {
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-        .lang-switcher span:hover {
-            color: #fff;
-        }
-
-
-        /* --- 粒子背景 --- */
-        #particles-js {
-            position: fixed;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            z-index: -1;
-        }
-
-        /* --- 通用区块样式 --- */
-        .section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 100px 10%;
-            box-sizing: border-box;
-            position: relative;
-            text-align: center;
-        }
-
-        .section-title {
-            font-size: 2.5em;
-            margin-bottom: 50px;
-            color: #fff;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 4px;
-            background-color: var(--primary-color);
-            border-radius: 2px;
-        }
-
-        /* --- 主页区块 --- */
-        #home {
-            text-align: center;
-        }
-
-        #home h1 {
-            font-size: 4em;
-            margin: 0;
-            color: #fff;
-        }
-
-        #home p {
-            font-size: 1.5em;
-            margin-top: 10px;
-            color: var(--primary-color);
-        }
-
-        .scroll-down {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: #fff;
-            font-size: 2em;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-            40% { transform: translateX(-50%) translateY(-20px); }
-            60% { transform: translateX(-50%) translateY(-10px); }
-        }
-
-        /* --- 关于我区块 --- */
-        .about-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 50px;
-            flex-wrap: wrap;
-            text-align: left;
-            max-width: 1000px;
-        }
-        .about-text {
-            flex: 2;
-            min-width: 300px;
-        }
-        .about-image {
-            flex: 1;
-            min-width: 250px;
-            max-width: 300px;
-        }
-        .about-image img {
-            width: 100%;
-            border-radius: 15px;
-            object-fit: cover;
-        }
-        #about p {
-            font-size: 1.1em;
-            line-height: 1.8;
-        }
-        #about strong {
-            color: var(--primary-color);
-        }
-
-        /* --- 项目/经历/技能 卡片布局 --- */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            width: 100%;
-        }
-
-        .card {
-            background-color: var(--card-bg-color);
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .card.clickable {
-            cursor: pointer;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(0, 191, 255, 0.2);
-        }
-        
-        .card-image {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-
-        .card h3 {
-            margin-top: 0;
-            color: var(--primary-color);
-            font-size: 1.4em;
-        }
-
-        .card p {
-            line-height: 1.6;
-            margin-bottom: 0;
-            flex-grow: 1;
-        }
-        
-        .card .date {
-            font-size: 0.9em;
-            color: #aaa;
-            margin-bottom: 15px;
-        }
-
-        /* --- 科研成果 & 荣誉奖励 --- */
-        .list-container {
-            width: 100%;
-            max-width: 900px;
-            text-align: left;
-        }
-        .list-item {
-            display: flex;
-            align-items: flex-start;
-            background: var(--card-bg-color);
-            padding: 20px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 15px;
-        }
-        .list-item i {
-            font-size: 1.5em;
-            color: var(--primary-color);
-            margin-right: 20px;
-            margin-top: 5px;
-        }
-        .list-item p {
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        /* --- 技能区块 --- */
-        .skill-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-            background: var(--card-bg-color);
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-        }
-        .skill-item i {
-            font-size: 2em;
-            color: var(--primary-color);
-            margin-right: 15px;
-            width: 40px;
-            text-align: center;
-        }
-        .skill-item span {
-            font-size: 1.1em;
-        }
-
-        /* --- 联系方式区块 --- */
-        .contact-details {
-            margin-top: 30px;
-            font-size: 1.2em;
-        }
-        .contact-item {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        .contact-item i {
-            color: var(--primary-color);
-            font-size: 1.5em;
-            margin-right: 15px;
-        }
-        .contact-item span { word-break: break-all; }
-        .contact-item a {
-            color: var(--text-color);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        .contact-item a:hover {
-            color: var(--primary-color);
-            text-decoration: underline;
-        }
-        
-        /* --- 弹窗 Modal 样式 --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px);
-            display: flex; justify-content: center; align-items: center;
-            z-index: 2000; opacity: 0; visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal {
-            background: var(--card-bg-color); padding: 40px; border-radius: 15px;
-            width: 90%; max-width: 700px; max-height: 80vh; overflow-y: auto;
-            position: relative; transform: scale(0.9); transition: transform 0.3s ease;
-            text-align: left;
-        }
-        .modal-overlay.active .modal { transform: scale(1); }
-        .modal-close {
-            position: absolute; top: 15px; right: 15px; font-size: 1.5em;
-            color: #aaa; cursor: pointer; transition: color 0.3s ease;
-        }
-        .modal-close:hover { color: var(--primary-color); }
-        .modal h3 { margin-top: 0; color: var(--primary-color); }
-        .modal p { line-height: 1.7; }
-        .modal strong { color: var(--primary-color); }
-
-        /* --- 响应式设计 --- */
-        @media (max-width: 768px) {
-            nav ul { display: none; }
-            #home h1 { font-size: 2.5em; }
-            #home p { font-size: 1.2em; }
-            .section-title { font-size: 2em; }
-            .section { padding: 80px 5%; }
-            .about-container { flex-direction: column; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1a">
+  <title>马庆森 · Qingsen Ma | 香港中文大学</title>
+  <meta name="description" content="马庆森（Qingsen Ma），香港中文大学计算机科学与工程 MPhil 在读。研究方向包括大语言模型可解释性与安全对齐、长上下文检索、持续微调和三维高斯泼溅。">
+  <link rel="canonical" href="https://maqinsgen.github.io/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/terrain.js"></script>
+  <script defer src="assets/figures.js"></script>
 </head>
-<body>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="3"/>
+      <path d="m3 6.5 7.8 5.9a2 2 0 0 0 2.4 0L21 6.5"/>
+    </symbol>
+    <symbol id="cap" viewBox="0 0 24 24">
+      <path d="m1.5 9 10.5-5 10.5 5L12 14 1.5 9ZM5.5 11v5.5q6.5 5.5 13 0V11M22 9v6"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.18c-3.23.71-3.91-1.36-3.91-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.09 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.58-.3-5.29-1.29-5.29-5.74 0-1.26.45-2.3 1.2-3.11-.12-.3-.52-1.48.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.82 0c2.21-1.5 3.19-1.19 3.19-1.19.63 1.59.23 2.77.11 3.07.75.81 1.2 1.85 1.2 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.2c0 .31.21.68.8.55A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="scholar" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="m12 1 12 9.5-5.1 4.1a7.5 7.5 0 0 0-13.8 0L0 10.5Z"/>
+      <circle cx="12" cy="17" r="6.1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
+    </symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="briefcase" viewBox="0 0 24 24">
+      <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 5 20 0M12 14v2"/>
+    </symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4M4 12l8-8 8 8"/></symbol>
+  </svg>
 
-    <div id="particles-js"></div>
-
-    <nav>
-        <a href="#home" class="logo">Ma Qingsen</a>
-        <div class="nav-links">
-            <ul>
-                <li><a href="#about" data-lang-key="nav_about">关于我</a></li>
-                <li><a href="#projects" data-lang-key="nav_projects">项目经历</a></li>
-                <li><a href="#experience" data-lang-key="nav_experience">创业经历</a></li>
-                <li><a href="#research" data-lang-key="nav_research">科研成果</a></li>
-                <li><a href="#awards" data-lang-key="nav_awards">荣誉奖励</a></li>
-                <li><a href="#skills" data-lang-key="nav_skills">专业技能</a></li>
-                <li><a href="#contact" data-lang-key="nav_contact">联系我</a></li>
-            </ul>
-            <div class="lang-switcher">
-                <span id="lang-en">EN</span> / <span id="lang-zh" class="active">ZH</span>
-            </div>
-        </div>
-    </nav>
-
-    <section id="home" class="section">
-        <div data-aos="zoom-in">
-            <h1 data-lang-key="home_name">马庆森</h1>
-            <p data-lang-key="home_title">北京邮电大学 | 人工智能专业</p>
-        </div>
-        <a href="#about" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
-    </section>
-
-    <section id="about" class="section">
-        <h2 class="section-title" data-aos="fade-up" data-lang-key="about_title">关于我</h2>
-        <div class="about-container">
-            <div class="about-image" data-aos="fade-right">
-                <img src="https://placehold.co/400x500/1e1e1e/00bfff?text=AI" alt="AI illustration">
-            </div>
-            <div class="about-text" data-aos="fade-left">
-                <p data-lang-key="about_desc">
-                    我叫马庆森，是 <strong>北京邮电大学</strong> 人工智能专业的一名本科生。我对AI领域充满热情，尤其关注大语言模型、计算机视觉和数据科学。我的专业排名为 <strong>15/176</strong> (GPA: 3.72)，具备扎实的理论基础和丰富的项目实践经验。我乐于探索前沿技术，并致力于用技术解决实际问题，期待在人工智能领域做出自己的贡献。
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section">
-        <h2 class="section-title" data-aos="fade-up" data-lang-key="projects_title">项目经历</h2>
-        <div class="grid-container">
-            <div class="card clickable" data-aos="fade-up" data-modal-target="modal-project-1">
-                <img src="https://placehold.co/400x250/1e1e1e/00bfff?text=LLM+Security" alt="LLM Security" class="card-image">
-                <h3 data-lang-key="project1_title">大模型防御攻击任务</h3>
-                <p class="date">2023 - Present</p>
-                <p data-lang-key="project1_brief">针对大模型易受提示注入、越狱等攻击的问题，设计并迭代防御方案... [点击查看详情]</p>
-            </div>
-            <div class="card clickable" data-aos="fade-up" data-aos-delay="100" data-modal-target="modal-project-2">
-                 <img src="https://placehold.co/400x250/1e1e1e/00bfff?text=Data+Modeling" alt="Data Modeling" class="card-image">
-                <h3 data-lang-key="project2_title">宠物产品市场建模与业务优化</h3>
-                <p class="date">2024 - 2025</p>
-                <p data-lang-key="project2_brief">基于上市公司pidan的真实商业数据，进行市场建模与业务优化... [点击查看详情]</p>
-            </div>
-            <div class="card clickable" data-aos="fade-up" data-aos-delay="200" data-modal-target="modal-project-3">
-                 <img src="https://placehold.co/400x250/1e1e1e/00bfff?text=3DGS" alt="3D Gaussian Splatting" class="card-image">
-                <h3 data-lang-key="project3_title">Gaussian Enhancer for 3D Splatting</h3>
-                <p class="date">2024 - 2025.03</p>
-                <p data-lang-key="project3_brief">采用 diffusion + Gaussian splatting 方法实现高质量 3D 数字资产快速重建... [点击查看详情]</p>
-            </div>
-            <div class="card clickable" data-aos="fade-up" data-aos-delay="300" data-modal-target="modal-project-4">
-                 <img src="https://placehold.co/400x250/1e1e1e/00bfff?text=Thermal+3D" alt="Thermal 3D Reconstruction" class="card-image">
-                <h3 data-lang-key="project4_title">DTGS: Low-Light 3D Reconstruction</h3>
-                <p class="date">2023 - Present</p>
-                <p data-lang-key="project4_brief">探索在低光照条件下利用热红外成像进行3D场景重建，提升重建精度... [点击查看详情]</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="section">
-        <h2 class="section-title" data-aos="fade-up" data-lang-key="experience_title">创业经历</h2>
-        <div class="grid-container">
-            <div class="card clickable" data-aos="fade-up" data-modal-target="modal-exp-1">
-                <img src="https://placehold.co/400x250/1e1e1e/00bfff?text=Campus+Service" alt="Campus Service" class="card-image">
-                <h3 data-lang-key="exp1_title">校园个性化信息服务系统 (析数科技)</h3>
-                <p class="date" data-lang-key="exp1_date">2023 - 至今 | 项目负责人</p>
-                <p data-lang-key="exp1_brief">主导开发“析数”微信小程序，实现校园信息的个性化精准推送... [点击查看详情]</p>
-            </div>
-            <div class="card clickable" data-aos="fade-up" data-aos-delay="100" data-modal-target="modal-exp-2">
-                <img src="https://placehold.co/400x250/1e1e1e/00bfff?text=Sharing+Economy" alt="Sharing Economy" class="card-image">
-                <h3 data-lang-key="exp2_title">共享用工平台开发 (随程)</h3>
-                <p class="date" data-lang-key="exp2_date">2023 - 至今 | 项目负责人</p>
-                <p data-lang-key="exp2_brief">设计并推进“随程”共享用工平台，解决企业灵活用工需求... [点击查看详情]</p>
-            </div>
-        </div>
-    </section>
-    
-    <section id="research" class="section">
-        <h2 class="section-title" data-aos="fade-up" data-lang-key="research_title">科研成果</h2>
-        <div class="list-container">
-            <div class="list-item" data-aos="fade-up"><i class="fas fa-file-alt"></i><p data-lang-key="research1">论文《GaussianEnhancer: A General Rendering Enhancer for Gaussian Splatting》，第二作者，已被 IEEE Xplore 收录。</p></div>
-            <div class="list-item" data-aos="fade-up" data-aos-delay="100"><i class="fas fa-file-alt"></i><p data-lang-key="research2">论文《DTGS: Low-Light 3D Reconstruction via Dual-Stage Illumination-Aware Thermal-Infrared Gaussian Splatting》，已提交 AAAI 审稿。</p></div>
-            <div class="list-item" data-aos="fade-up" data-aos-delay="200"><i class="fas fa-lightbulb"></i><p data-lang-key="research3">专利《一种基于高斯重建的数字资产快速生成方法》，申请号：2024114614040。</p></div>
-            <div class="list-item" data-aos="fade-up" data-aos-delay="300"><i class="fas fa-lightbulb"></i><p data-lang-key="research4">专利《黑盒大语言模型的安全检测方法及装置、设备、介质》，申请号：2025105091005。</p></div>
-        </div>
-    </section>
-    
-    <section id="awards" class="section">
-        <h2 class="section-title" data-aos="fade-up" data-lang-key="awards_title">荣誉奖励</h2>
-        <div class="list-container">
-            <div class="list-item" data-aos="fade-up"><i class="fas fa-trophy"></i><p data-lang-key="award1">全国大学生服务外包创新创业大赛一等奖 (教育部, 2024)</p></div>
-            <div class="list-item" data-aos="fade-up" data-aos-delay="100"><i class="fas fa-trophy"></i><p data-lang-key="award2">中国国际大学生“互联网+”创新创业大赛一等奖 (创业赛道, 北京赛区, 2025)</p></div>
-            <div class="list-item" data-aos="fade-up" data-aos-delay="200"><i class="fas fa-trophy"></i><p data-lang-key="award3">中国大学生“创新、创意及创业”挑战赛一等奖 (商业大数据, 北京赛区, 2025)</p></div>
-            <div class="list-item" data-aos="fade-up" data-aos-delay="300"><i class="fas fa-trophy"></i><p data-lang-key="award4">全国大学生数学竞赛二等奖 (中国数学会, 2023)</p></div>
-            <div class="list-item" data-aos="fade-up" data-aos-delay="400"><i class="fas fa-trophy"></i><p data-lang-key="award5">北京市大学生数学竞赛一等奖</p></div>
-            <div class="list-item" data-aos="fade-up" data-aos-delay="500"><i class="fas fa-award"></i><p data-lang-key="award6">连续2学年获评校级奖学金 & 荣获【优秀学生干部】称号</p></div>
-        </div>
-    </section>
-
-    <section id="skills" class="section">
-        <h2 class="section-title" data-aos="fade-up" data-lang-key="skills_title">专业技能</h2>
-        <div class="grid-container">
-            <div class="skill-item" data-aos="fade-right"><i class="fas fa-brain"></i><span data-lang-key="skill1">机器学习 & 深度学习</span></div>
-            <div class="skill-item" data-aos="fade-right" data-aos-delay="100"><i class="fas fa-language"></i><span data-lang-key="skill2">自然语言处理 (NLP)</span></div>
-            <div class="skill-item" data-aos="fade-right" data-aos-delay="200"><i class="fas fa-eye"></i><span data-lang-key="skill3">计算机视觉 (CV)</span></div>
-            <div class="skill-item" data-aos="fade-left" data-aos-delay="300"><i class="fas fa-code"></i><span data-lang-key="skill4">Python & C++</span></div>
-            <div class="skill-item" data-aos="fade-left" data-aos-delay="400"><i class="fas fa-database"></i><span data-lang-key="skill5">数据分析 & 建模</span></div>
-            <div class="skill-item" data-aos="fade-left" data-aos-delay="500"><i class="fab fa-git-alt"></i><span data-lang-key="skill6">Git & GitHub</span></div>
-        </div>
-    </section>
-
-    <section id="contact" class="section">
-        <h2 class="section-title" data-aos="fade-up" data-lang-key="contact_title">联系我</h2>
-        <div class="contact-details" data-aos="fade-up" data-aos-delay="100">
-            <div class="contact-item"><i class="fas fa-envelope"></i><span><a href="mailto:wofenglongchu@gmail.com">wofenglongchu@gmail.com</a> / <a href="mailto:2360337508@qq.com">2360337508@qq.com</a></span></div>
-            <div class="contact-item"><i class="fab fa-github"></i><span><a href="https://github.com/maqinsgen" target="_blank">github.com/maqinsgen</a></span></div>
-            <div class="contact-item"><i class="fas fa-phone"></i><span><a href="tel:+8618733657253">+86 18733657253</a> / <a href="tel:+85257943805">+852 57943805</a></span></div>
-        </div>
-    </section>
-
-    <div class="modal-overlay" id="modal-overlay">
-        <div class="modal" id="modal-project-1">
-            <i class="fas fa-times modal-close"></i>
-            <h3 data-lang-key="modal_p1_title">大模型防御攻击任务</h3>
-            <p data-lang-key="modal_p1_desc1"><strong>背景:</strong> 针对大模型易受提示注入、越狱攻击等安全威胁的问题, 研究防御方法, 提升模型鲁棒性。</p>
-            <p data-lang-key="modal_p1_desc2"><strong>我的工作:</strong> 结合 TrustLLM与Aligner 技术, 设计并迭代3个版本方案, 标注500条数据集并开展数据增强, 整体防御效果提升约14%。</p>
-            <p data-lang-key="modal_p1_desc3"><strong>成果:</strong> 全国大学生服务外包创新创业大赛一等奖；相关专利申请已获国家知识产权局受理。</p>
-        </div>
-        <div class="modal" id="modal-project-2">
-            <i class="fas fa-times modal-close"></i>
-            <h3 data-lang-key="modal_p2_title">宠物产品市场建模与业务优化</h3>
-            <p data-lang-key="modal_p2_desc1"><strong>背景:</strong> 基于上市公司 pidan 的真实商业数据, 探索用户行为模式, 优化宠物产品线投资与推荐策略。</p>
-            <p data-lang-key="modal_p2_desc2"><strong>我的工作:</strong> 开展大规模数据收集与特征工程, 训练多模型用于客户细分、需求预测、推荐系统, 形成技术报告与商业洞察。</p>
-            <p data-lang-key="modal_p2_desc3"><strong>成果:</strong> 全国大学生“创新、创意与创业”挑战赛商业数据赛道(北京赛区)一等奖。</p>
-        </div>
-        <div class="modal" id="modal-project-3">
-            <i class="fas fa-times modal-close"></i>
-            <h3 data-lang-key="modal_p3_title">Gaussian Enhancer for 3D Splatting</h3>
-            <p data-lang-key="modal_p3_desc1"><strong>研究方向:</strong> 本项目提出 'GaussianEnhancer'，一个通用的、与网络无关的后处理器，旨在解决高斯溅射（GS）模型渲染结果中普遍存在的模糊、噪点等瑕疵问题。</p>
-            <p data-lang-key="modal_p3_desc2"><strong>核心方法:</strong> 我们构建了一个GS风格的退化模拟器来复现渲染瑕疵。核心是一个空间信息融合（SIF）模块，它巧妙地结合了目标帧的深度信息与相邻原始帧的纹理细节，对退化的图像进行修复，从而显著提升渲染质量与几何细节。</p>
-            <p data-lang-key="modal_p3_desc3"><strong>贡献与成果:</strong> 该方法能有效提升多种主流GS模型在多个标准数据集上的渲染效果。相关论文已被国际顶级会议 <strong>IEEE ICASSP 2025</strong> 接收，并已申请相关专利。</p>
-        </div>
-        <div class="modal" id="modal-project-4">
-            <i class="fas fa-times modal-close"></i>
-            <h3 data-lang-key="modal_p4_title">DTGS: Low-Light 3D Reconstruction</h3>
-            <p data-lang-key="modal_p4_desc1"><strong>研究方向:</strong> 为解决极低光照环境下三维场景重建的巨大挑战，本项目提出DTGS框架，一个利用热红外成像光照不变性的端到端重建方案。</p>
-            <p data-lang-key="modal_p4_desc2"><strong>核心方法:</strong> DTGS深度耦合了基于RetinexNet的热成像增强模块和3DGS重建管线。其核心创新包含一个用于适应光照变化的<strong>外观变换函数(ATF)</strong>、一个处理热成像伪影的<strong>热校正模块(TCM)</strong>，以及一个动态循环的联合优化训练策略。</p>
-            <p data-lang-key="modal_p4_desc3"><strong>贡献与成果:</strong> 我们构建了一个全新的、具有挑战性的低光照热成像多视图数据集。实验证明，DTGS在几何精度和视觉质量上均显著优于现有SOTA方法。相关论文已投稿至顶级会议 <strong>AAAI</strong>。</p>
-        </div>
-        <div class="modal" id="modal-exp-1">
-            <i class="fas fa-times modal-close"></i>
-            <h3 data-lang-key="modal_e1_title">校园个性化信息服务系统 (析数科技)</h3>
-            <p data-lang-key="modal_e1_desc1"><strong>概览:</strong> 主导开发“析数”微信小程序，利用推荐算法和大数据分析，向校内用户精准推送个性化信息。</p>
-            <p data-lang-key="modal_e1_desc2"><strong>我的职责:</strong> 全面负责项目，包括产品战略、技术指导和试点部署。在小规模测试中，系统显著提升了信息触达效率和用户满意度。</p>
-            <p data-lang-key="modal_e1_desc3"><strong>成果:</strong> 项目正在持续迭代，并逐步扩展到更多的校内应用场景。</p>
-        </div>
-        <div class="modal" id="modal-exp-2">
-            <i class="fas fa-times modal-close"></i>
-            <h3 data-lang-key="modal_e2_title">共享用工平台开发 (随程)</h3>
-            <p data-lang-key="modal_e2_desc1"><strong>背景:</strong> 为应对劳动力密集型企业面临的劳动力供需不匹配、流动成本高等问题，以及劳动者对多样化岗位的强烈需求，我领导设计并实施了“随程”共享用工平台。</p>
-            <p data-lang-key="modal_e2_desc2"><strong>我的职责:</strong> 领导整体项目战略和产品设计，完成了社会调研、需求分析和平台规划。设计了“劳动力互认模式”，并利用AI技术推动岗位的零样本分类，实现了高效的岗位匹配。同时，建立了企业评级和反馈机制，形成了监督和激励计划的闭环评估体系。</p>
-            <p data-lang-key="modal_e2_desc3"><strong>成果:</strong> 搭建了“随程”平台的产品原型和运营机制，验证了其可行性。开发了初步的智能岗位分类和推荐算法，提升了匹配效率和准确性，为企业、劳动者和区域经济创造了三方共赢的模式。</p>
-        </div>
+  <a class="skip" href="#research"><span class="zh">跳到研究成果</span><span class="en">Skip to research</span></a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="assets/mark.svg" width="39" height="34" alt="">Qingsen Ma</a>
+      <nav id="navigation">
+        <a href="#about" aria-current="location"><span class="zh">关于我</span><span class="en">About</span></a>
+        <a href="#research"><span class="zh">研究成果</span><span class="en">Research</span></a>
+        <a href="#experience"><span class="zh">教育与经历</span><span class="en">Experience</span></a>
+        <a href="#awards"><span class="zh">荣誉奖项</span><span class="en">Awards</span></a>
+        <a href="#contact"><span class="zh">联系我</span><span class="en">Contact</span></a>
+      </nav>
+      <div class="languages" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+        <button lang="zh-CN" data-lang="zh" aria-pressed="true">中文</button>
+        <span aria-hidden="true">/</span>
+        <button lang="en" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+      <button id="menu-button" aria-expanded="false" aria-controls="navigation" hidden>
+        <span class="sr"><span class="zh">导航菜单</span><span class="en">Menu</span></span>
+        <svg class="icon" aria-hidden="true"><use href="#menu"/><use href="#cross"/></svg>
+      </button>
     </div>
+  </header>
 
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        // 初始化 AOS (Animate On Scroll) 动画库
-        AOS.init({ duration: 1000, once: true });
+  <main>
+    <section id="about" aria-labelledby="name">
+      <div class="landscape" aria-hidden="true">
+        <canvas id="terrain" width="1800" height="1020"></canvas>
+      </div>
+      <div class="wrap">
+        <div class="intro">
+          <h1 id="name"><span lang="zh-CN">马庆森</span> <span lang="en">Qingsen Ma</span></h1>
+          <p class="affiliation">
+            <svg class="icon" aria-hidden="true"><use href="#cap"/></svg>
+            <span class="zh">香港中文大学<span class="sep">·</span>计算机科学与工程 MPhil 在读</span>
+            <span class="en">MPhil student in Computer Science and Engineering, CUHK</span>
+          </p>
+          <p class="bio zh">我研究大语言模型如何在长上下文中检索信息、在持续微调中保留知识。我也关注模型可解释性、安全对齐和三维高斯泼溅。</p>
+          <p class="bio en">I study how large language models find information in long contexts and retain knowledge during continual fine-tuning. I also work on interpretability, safety alignment and 3D Gaussian splatting.</p>
+          <div class="social">
+            <a class="action primary" href="mailto:qings.ma@gmail.com" title="qings.ma@gmail.com">
+              <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>
+              <span class="zh">邮件联系</span><span class="en">Email me</span>
+            </a>
+            <a class="action" href="https://scholar.google.com/citations?user=Wn4cIDEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar
+            </a>
+            <a class="action" href="https://github.com/maqinsgen" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        // 初始化 particles.js
-        particlesJS('particles-js', {
-            "particles": { "number": { "value": 80, "density": { "enable": true, "value_area": 800 }}, "color": { "value": "#ffffff" }, "shape": { "type": "circle" }, "opacity": { "value": 0.5, "random": false }, "size": { "value": 3, "random": true }, "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 }, "move": { "enable": true, "speed": 4, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }},
-            "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true }, "modes": { "repulse": { "distance": 200, "duration": 0.4 }, "push": { "particles_nb": 4 } }},
-            "retina_detect": true
-        });
-        
-        // --- 弹窗 Modal 逻辑 ---
-        const clickableCards = document.querySelectorAll('.clickable');
-        const modalOverlay = document.getElementById('modal-overlay');
-        clickableCards.forEach(card => {
-            card.addEventListener('click', () => {
-                const modalId = card.getAttribute('data-modal-target');
-                const modal = document.getElementById(modalId);
-                document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
-                modal.style.display = 'block';
-                modalOverlay.classList.add('active');
-            });
-        });
-        function closeModal() { modalOverlay.classList.remove('active'); }
-        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
-        document.querySelectorAll('.modal-close').forEach(b => b.addEventListener('click', closeModal));
+    <section class="wrap block" id="research" aria-labelledby="research-heading">
+      <div class="section-top">
+        <h2 id="research-heading"><span class="zh">研究成果</span><span class="en">Research</span></h2>
+        <div id="filters" role="group" aria-labelledby="research-heading" hidden>
+          <button data-filter="selected" aria-pressed="true"><span class="zh">精选</span><span class="en">Selected</span></button>
+          <button data-filter="all" aria-pressed="false"><span class="zh">全部</span><span class="en">All</span></button>
+          <button data-filter="published" aria-pressed="false"><span class="zh">已发表</span><span class="en">Published</span></button>
+          <button data-filter="preprint" aria-pressed="false"><span class="zh">预印本</span><span class="en">Preprints</span></button>
+          <button data-filter="patent" aria-pressed="false"><span class="zh">专利申请</span><span class="en">Patents</span></button>
+        </div>
+      </div>
+      <span class="sr" id="result-count" role="status"></span>
+      <div class="results">
+        <article data-type="published" data-selected>
+          <canvas class="figure" data-art="sails" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b>ACL 2026</b><span class="zh">主会长文</span><span class="en">Main conference, long paper</span><span class="zh">* 共同第一作者</span><span class="en">* Equal contribution</span></div>
+            <h3 lang="en"><a href="https://aclanthology.org/2026.acl-long.215/" target="_blank" rel="noopener noreferrer">Interpretable Safety Alignment via SAE-Constructed Low-Rank Subspace Adaptation<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en">D. Wang<sup>*</sup>, <strong>Q. Ma</strong><sup>*</sup>, Y. Shang<sup>*</sup>, Z. Lu<sup>*</sup>, Z. Xu, L. Ning, H. Wu, Z. He</p>
+            <p class="summary zh">SAILS 用稀疏自编码器定位安全相关特征。在 Gemma 2 9B 上，仅更新 0.19% 的参数，安全率就达到 99.6%。</p>
+            <p class="summary en">SAILS uses sparse autoencoders to identify safety features. On Gemma 2 9B, it achieved a 99.6% safety rate while updating 0.19% of the parameters.</p>
+          </div>
+        </article>
+        <article data-type="preprint" data-selected>
+          <canvas class="figure" data-art="exsd" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b class="zh">预印本</b><b class="en">Preprint</b><time datetime="2026-11">2026.11</time><span>arXiv:2611.28638</span></div>
+            <h3 lang="en"><a href="https://arxiv.org/abs/2611.28638" target="_blank" rel="noopener noreferrer">Make Position Uninformative: Exchangeable Self-Distillation Flattens the Lost-in-the-Middle Curve<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en"><strong>Q. Ma</strong>, D. Wang, J. Liu, I. King</p>
+            <p class="summary zh">ExSD 打乱文档顺序，让模型学习自己单独阅读关键文档时的回答。无需人工标注，6 个模型的平均和最差位置准确率均有提升。</p>
+            <p class="summary en">ExSD shuffles documents and trains each model on its own answer to the relevant document alone. Across six models, this improved both average and worst-position accuracy without labeled answers.</p>
+          </div>
+        </article>
+        <article data-type="preprint" data-selected>
+          <canvas class="figure" data-art="path" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b class="zh">预印本</b><b class="en">Preprint</b><time datetime="2026-10">2026.10</time><span>arXiv:2610.30191</span></div>
+            <h3 lang="en"><a href="https://arxiv.org/abs/2610.30191" target="_blank" rel="noopener noreferrer">Why Constrained Updates Still Forget: A Functional-Path Analysis of Continual SFT<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en"><strong>Q. Ma</strong>, D. Wang, J. Liu, I. King</p>
+            <p class="summary zh">追踪 QLoRA 的实际更新轨迹发现，约束施加在 Adam 更新前还是更新后，会影响模型保留旧知识的能力。</p>
+            <p class="summary en">Tracking QLoRA updates revealed that applying constraints before or after Adam changes retention. Final scores can hide performance drops during training.</p>
+          </div>
+        </article>
+        <article data-type="preprint" data-selected>
+          <canvas class="figure" data-art="session" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b class="zh">预印本</b><b class="en">Preprint</b><time datetime="2026-10">2026.10</time><span>arXiv:2610.33047</span></div>
+            <h3 lang="en"><a href="https://arxiv.org/abs/2610.33047" target="_blank" rel="noopener noreferrer">Parametric Session States Recover Retrieval Intent without Replaying History<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en"><strong>Q. Ma</strong>, D. Wang, J. Liu, I. King</p>
+            <p class="summary zh">会话参数记录检索意图，外部索引保存证据。在 262 个留出会话中，Qwen 的 All-Recall@3 比使用原始查询时提高了 35.88 个百分点。</p>
+            <p class="summary en">Session parameters store retrieval intent while an external index holds the evidence. On 262 held-out sessions, Qwen improved All-Recall@3 by 35.88 percentage points over raw queries.</p>
+          </div>
+        </article>
+        <article data-type="preprint">
+          <canvas class="figure" data-art="attention" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b class="zh">预印本</b><b class="en">Preprint</b><time datetime="2026-01">2026.01</time><span>arXiv:2601.17702</span></div>
+            <h3 lang="en"><a href="https://arxiv.org/abs/2601.17702" target="_blank" rel="noopener noreferrer">S³-Attention: Attention-Aligned Endogenous Retrieval for Memory-Bounded Long-Context Inference<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en"><strong>Q. Ma</strong>, D. Wang, Y. Wang, L. Ning, S. Zhu, X. Zhang, J. Lyu, L. Ren, Z. Xu, Z. He</p>
+            <p class="summary zh">在 CPU 上为稀疏注意力特征建立倒排索引，让扫描阶段的显存需求取决于分块大小。混合检索在 LongBench 上接近全上下文推理的表现。</p>
+            <p class="summary en">S³-Attention builds a CPU index of sparse attention features so scan-time GPU memory scales with chunk size. Hybrid retrieval approached full-context performance on LongBench.</p>
+          </div>
+        </article>
+        <article data-type="preprint">
+          <canvas class="figure" data-art="cip" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b class="zh">预印本</b><b class="en">Preprint</b><time datetime="2025-12">2025.12</time><span>arXiv:2512.11282</span></div>
+            <h3 lang="en"><a href="https://arxiv.org/abs/2512.11282" target="_blank" rel="noopener noreferrer">CIP: A Plug-and-Play Causal Prompting Framework for Mitigating Hallucinations under Long-Context Noise<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en"><strong>Q. Ma</strong>, D. Wang, R. Jing, Y. Sun, Z. Xu</p>
+            <p class="summary zh">CIP 从含噪文本中提取因果关系来构建提示。在 7 个模型的评测中，有效信息密度达到基线的 4 倍，响应延迟最高降低 55.1%。</p>
+            <p class="summary en">CIP builds prompts from causal relations in noisy text. Across seven models, it quadrupled effective information density and reduced measured response latency by up to 55.1%.</p>
+          </div>
+        </article>
+        <article data-type="preprint">
+          <canvas class="figure" data-art="cache" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b class="zh">预印本</b><b class="en">Preprint</b><time datetime="2025-12">2025.12</time><span>arXiv:2512.10547</span></div>
+            <h3 lang="en"><a href="https://arxiv.org/abs/2512.10547" target="_blank" rel="noopener noreferrer">Unlocking the Address Book: Dissecting the Sparse Semantic Structure of LLM Key-Value Caches via Sparse Autoencoders<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en"><strong>Q. Ma</strong>, D. Wang, J. Lyu, Y. Wang, L. Ning, S. Zhu, Z. Xu, L. Xiang, H. Li, H. Wu, Z. He</p>
+            <p class="summary zh">用 Top-K 稀疏自编码器分析 KV 缓存，发现键主要负责稀疏路由，而深层的值携带更密集的语义信息。</p>
+            <p class="summary en">A Top-K sparse autoencoder revealed sparse routing signals in keys and denser semantic content in the values of deeper layers.</p>
+          </div>
+        </article>
+        <article data-type="preprint">
+          <canvas class="figure" data-art="dtgs" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b class="zh">预印本</b><b class="en">Preprint</b><time datetime="2025-11">2025.11</time><span>arXiv:2511.13011</span></div>
+            <h3 lang="en"><a href="https://arxiv.org/abs/2511.13011" target="_blank" rel="noopener noreferrer">Beyond Darkness: Thermal-Supervised 3D Gaussian Splatting for Low-Light Novel View Synthesis<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en"><strong>Q. Ma</strong>, C. Zou, D. Wang, J. Wang, L. Xiang, Z. He</p>
+            <p class="summary zh">结合热成像监督和 Retinex 分解，在极低光照下合成新视角图像。我们还构建了包含 20 个场景的 RGBT-LOW 数据集。</p>
+            <p class="summary en">DTGS combines thermal supervision with Retinex decomposition for novel views in extreme low light. We built the 20-scene RGBT-LOW benchmark to evaluate it.</p>
+          </div>
+        </article>
+        <article data-type="published" data-selected>
+          <canvas class="figure" data-art="enhancer" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b>ICASSP 2025</b><span class="zh">会议论文</span><span class="en">Conference paper</span></div>
+            <h3 lang="en"><a href="https://ieeexplore.ieee.org/document/10888633/" target="_blank" rel="noopener noreferrer">GaussianEnhancer: A General Rendering Enhancer for Gaussian Splatting<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en">C. Zou, <strong>Q. Ma</strong>, J. Wang, M. Lu, S. Zhang, Z. He</p>
+            <p class="summary zh">我们模拟高斯泼溅渲染中的伪影，利用深度信息融合相邻视角的纹理，改善新视角图像的细节。</p>
+            <p class="summary en">GaussianEnhancer simulates rendering artifacts and uses depth cues to combine textures from neighboring views, restoring detail in Gaussian splatting renders.</p>
+          </div>
+        </article>
+        <article data-type="published">
+          <canvas class="figure" data-art="thermal" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b>Applied Sciences 2025</b><span class="zh">期刊论文</span><span class="en">Journal article</span><span>15(9), 4666</span></div>
+            <h3 lang="en"><a href="https://doi.org/10.3390/app15094666" target="_blank" rel="noopener noreferrer">TGA-GS: Thermal Geometrically Accurate Gaussian Splatting<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en">C. Zou, <strong>Q. Ma</strong>, J. Wang, R. Lu, M. Lu, Z. Qu</p>
+            <p class="summary zh">TGA-GS 联合使用可见光和热成像数据，在低照度环境中重建三维网格，并合成新视角的彩色和热成像图像。</p>
+            <p class="summary en">TGA-GS combines RGB and thermal data to reconstruct meshes in low light and synthesize both color and thermal views.</p>
+          </div>
+        </article>
+        <article data-type="published">
+          <canvas class="figure" data-art="plus" width="560" height="342" aria-hidden="true"></canvas>
+          <div>
+            <div class="meta"><b>Symmetry 2025</b><span class="zh">期刊论文</span><span class="en">Journal article</span><span>17(3), 442</span></div>
+            <h3 lang="en"><a href="https://doi.org/10.3390/sym17030442" target="_blank" rel="noopener noreferrer">GaussianEnhancer++: A General GS-Agnostic Rendering Enhancer<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p class="authors" lang="en">C. Zou, <strong>Q. Ma</strong>, J. Wang, M. Lu, S. Zhang, Z. Qu, Z. He</p>
+            <p class="summary zh">通过两阶段退化模拟和跨视角信息融合，改善多种高斯泼溅方法的渲染质量，支持图像超分辨率重建。</p>
+            <p class="summary en">GaussianEnhancer++ uses a two-stage degradation simulator and cross-view fusion to enhance and upscale images from different Gaussian splatting methods.</p>
+          </div>
+        </article>
+        <article data-type="patent">
+          <div class="filing"><span class="zh">2025 年 4 月</span><span class="en">April 2025</span></div>
+          <div>
+            <div class="meta"><b class="zh">发明专利申请</b><b class="en">Patent application</b></div>
+            <h3><span class="zh">一种面向黑盒大语言模型的安全检测方法、装置、设备及介质</span><span class="en">A Security Detection Method and Device, Equipment, and Medium for Black-Box Large Language Models</span></h3>
+            <p class="authors"><span class="zh">申请号</span><span class="en">Application no.</span> 2025105091005</p>
+          </div>
+        </article>
+        <article data-type="patent">
+          <div class="filing"><span class="zh">2024 年 10 月</span><span class="en">October 2024</span></div>
+          <div>
+            <div class="meta"><b class="zh">发明专利申请</b><b class="en">Patent application</b></div>
+            <h3><span class="zh">一种基于空间融合的高斯泼溅通用渲染增强方法</span><span class="en">A General Rendering Enhancement Method for Gaussian Splatting Based on Spatial Fusion</span></h3>
+            <p class="authors"><span class="zh">申请号</span><span class="en">Application no.</span> 2024114614040</p>
+          </div>
+        </article>
+      </div><!-- results -->
+      <button class="expand" id="show-all" hidden>
+        <span class="zh">查看全部成果</span><span class="en">View all research</span>
+        <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+      </button>
+    </section>
 
-        // --- 中英文切换逻辑 ---
-        const translations = {
-            en: {
-                nav_about: "About",
-                nav_projects: "Projects",
-                nav_experience: "Experience",
-                nav_research: "Research",
-                nav_awards: "Awards",
-                nav_skills: "Skills",
-                nav_contact: "Contact",
-                home_name: "Qingsen Ma",
-                home_title: "Beijing University of Posts and Telecommunications | AI Major",
-                about_title: "About Me",
-                about_desc: "My name is Qingsen Ma, an undergraduate student majoring in Artificial Intelligence at <strong>Beijing University of Posts and Telecommunications (BUPT)</strong>. I am passionate about the AI field, with a special focus on Large Language Models, Computer Vision, and Data Science. My academic ranking is <strong>15/176</strong> (GPA: 3.72), which provides me with a solid theoretical foundation and extensive project experience. I enjoy exploring cutting-edge technologies and am dedicated to solving real-world problems with technology, looking forward to making my own contributions to the field of AI.",
-                projects_title: "Project Experience",
-                project1_title: "Large Model Defense Against Attacks Task",
-                project1_brief: "Addressing the security threats such as prompt injection and jailbreaking attacks that large models are vulnerable to... [Click for details]",
-                project2_title: "Pet Product Market Modeling and Business Optimization",
-                project2_brief: "Based on the real business data of the listed company pidan, we explored user behavior patterns and optimized investment... [Click for details]",
-                project3_title: "Gaussian Enhancer for 3D Splatting",
-                project3_brief: "Achieving high-quality rapid reconstruction of 3D digital assets through diffusion + Gaussian splatting... [Click for details]",
-                project4_title: "DTGS: Low-Light 3D Reconstruction",
-                project4_brief: "Explored 3D scene reconstruction using thermal-infrared imaging in low-light conditions to improve reconstruction accuracy... [Click for details]",
-                experience_title: "Entrepreneurial Experience",
-                exp1_title: "Campus Personalized Information Service System (Xishu Technology)",
-                exp1_date: "2023 - Present | Project Leader",
-                exp1_brief: "Led the development of the 'Xishu' WeChat mini-program for personalized and precise delivery of campus information... [Click for details]",
-                exp2_title: "Development of a Shared Employment Platform (Suicheng)",
-                exp2_date: "2023 - Present | Project Leader",
-                exp2_brief: "Designed and promoted the 'Suicheng' shared employment platform to address flexible employment needs... [Click for details]",
-                research_title: "Scientific Research Achievements",
-                research1: "Paper: \"GaussianEnhancer: A General Rendering Enhancer for Gaussian Splatting\", Second Author, published in IEEE, indexed by IEEE Xplore.",
-                research2: "Paper: \"DTGS: Low-Light 3D Reconstruction via Dual-Stage Illumination-Aware Thermal-Infrared Gaussian Splatting\", submitted for review to AAAI.",
-                research3: "Patent: \"A General Rendering Enhancement Method for Gaussian Splatting Based on Spatial Fusion\", Application Number: 2024114614040.",
-                research4: "Patent: \"A Security Detection Method and Device, Equipment, and Medium for Black-Box Large Language Models\", Application Number: 2025105091005.",
-                awards_title: "Honors and Awards",
-                award1: "First Prize, National College Students' Service Outsourcing Innovation and Entrepreneurship Competition (Ministry of Education, 2024)",
-                award2: "First Prize, China International College Students' \"Internet +\" Innovation and Entrepreneurship Competition (Entrepreneurship Track, Beijing Region, 2025)",
-                award3: "First Prize, China College Students' \"Innovation, Creativity and Entrepreneurship\" Challenge (Business Big Data, Beijing Region, 2025)",
-                award4: "Second Prize, National College Students' Mathematics Competition (Chinese Mathematical Society, 2023)",
-                award5: "First Prize, Beijing College Students' Mathematics Competition",
-                award6: "University-level Scholarships (twice), Outstanding Student Leader.",
-                skills_title: "Skills",
-                skill1: "Machine & Deep Learning",
-                skill2: "Natural Language Processing (NLP)",
-                skill3: "Computer Vision (CV)",
-                skill4: "Python & C++",
-                skill5: "Data Analysis & Modeling",
-                skill6: "Git & GitHub",
-                contact_title: "Contact Me",
-                modal_p1_title: "Large Model Defense Against Attacks Task",
-                modal_p1_desc1: "<strong>Background:</strong> Addressing the security threats such as prompt injection and jailbreaking attacks that large models are vulnerable to, research on defense methods was conducted to enhance model robustness.",
-                modal_p1_desc2: "<strong>Responsibilities:</strong> Combined TrustLLM and Aligner technologies to design and iterate three versions of the solution, labeled 500 datasets and carried out data augmentation, achieving an overall defense effect improvement of approximately 14%.",
-                modal_p1_desc3: "<strong>Achievements:</strong> First Prize in the National College Students' Service Outsourcing Innovation and Entrepreneurship Competition; Patent application accepted by the National Intellectual Property Administration.",
-                modal_p2_title: "Pet Product Market Modeling and Business Optimization",
-                modal_p2_desc1: "<strong>Background:</strong> Based on the real business data of the listed company pidan, we explored user behavior patterns and optimized investment and recommendation strategies for the pet product line.",
-                modal_p2_desc2: "<strong>Responsibilities:</strong> Conducted large-scale data collection and feature engineering, trained multiple models for customer segmentation, demand forecasting, and recommendation systems, and produced technical reports and business insights.",
-                modal_p2_desc3: "<strong>Achievements:</strong> First Prize in the Business Data Track of the National College Students' \"Innovation, Creativity and Entrepreneurship\" Challenge (Beijing Region).",
-                modal_p3_title: "Gaussian Enhancer for 3D Splatting",
-                modal_p3_desc1: "<strong>Research Direction:</strong> This project proposes 'GaussianEnhancer,' a general, network-agnostic post-processor designed to improve the rendering quality of Gaussian Splatting (GS) models, which often suffer from artifacts like blur and noise.",
-                modal_p3_desc2: "<strong>Methodology:</strong> We developed a GS-style degradation simulator to mimic real-world artifacts. The core of our solution is a Spatial Information Fusion (SIF) module, which leverages depth information of the target frame and texture details from adjacent original frames to enhance the degraded image, effectively restoring high-frequency details.",
-                modal_p3_desc3: "<strong>Contribution & Achievements:</strong> The proposed method effectively enhances the visual results of various GS models (e.g., 2DGS, 3DGS) across multiple standard datasets. The paper has been accepted by <strong>IEEE ICASSP 2025</strong>, and a related patent has been filed.",
-                modal_p4_title: "DTGS: Low-Light 3D Reconstruction",
-                modal_p4_desc1: "<strong>Research Direction:</strong> To tackle the formidable challenge of 3D scene reconstruction in extremely low-light conditions, this project proposes DTGS, an end-to-end framework that leverages the illumination-invariant properties of thermal-infrared imaging.",
-                modal_p4_desc2: "<strong>Methodology:</strong> DTGS deeply couples a RetinexNet-based thermal enhancement module with a 3DGS pipeline. Its core innovations include an <strong>Appearance Transformation Function (ATF)</strong> to adapt features across varying illumination, a <strong>Thermal Correction Module (TCM)</strong> to handle modality-specific distortions, and a dynamic cyclic training strategy for joint optimization.",
-                modal_p4_desc3: "<strong>Contribution & Achievements:</strong> We constructed a new challenging low-light thermal multi-view dataset. Experiments show that DTGS significantly outperforms state-of-the-art methods in both geometric accuracy and visual quality. The paper has been submitted to the top-tier conference <strong>AAAI</strong>.",
-                modal_e1_title: "Campus Personalized Information Service System (Xishu Technology)",
-                modal_e1_desc1: "<strong>Overview:</strong> Led the development of the 'Xishu' WeChat mini-program, which uses recommendation algorithms and big data analysis to precisely push campus information to users.",
-                modal_e1_desc2: "<strong>Responsibilities:</strong> Directed product strategy, provided technical guidance, and oversaw pilot deployment. The system has significantly improved information reach efficiency and user satisfaction in small-scale tests.",
-                modal_e1_desc3: "<strong>Achievements:</strong> The project is continuously being iterated and is gradually expanding to more on-campus application scenarios.",
-                modal_e2_title: "Development of a Shared Employment Platform (Suicheng)",
-                modal_e2_desc1: "<strong>Background:</strong> In response to issues faced by labor-intensive enterprises such as labor supply-demand mismatch and high mobility costs, as well as workers' strong demand for multiple jobs, I led the design and implementation of the 'Sui Cheng' shared employment platform.",
-                modal_e2_desc2: "<strong>Responsibilities:</strong> Led the overall project strategy and product design, completing social research, demand analysis, and platform planning. Designed the 'labor mutual recognition model' and promoted zero-sample classification of jobs using AI for efficient job matching. Also established an enterprise rating and feedback mechanism to form a closed-loop evaluation system.",
-                modal_e2_desc3: "<strong>Achievements:</strong> Built the product prototype and operational mechanism of the 'Sui Cheng' platform, verifying its feasibility. Developed an initial intelligent job classification and recommendation algorithm, enhancing matching efficiency and accuracy, and creating a win-win model for enterprises, workers, and the regional economy."
-            },
-            zh: {
-                nav_about: "关于我",
-                nav_projects: "项目经历",
-                nav_experience: "创业经历",
-                nav_research: "科研成果",
-                nav_awards: "荣誉奖励",
-                nav_skills: "专业技能",
-                nav_contact: "联系我",
-                home_name: "马庆森",
-                home_title: "北京邮电大学 | 人工智能专业",
-                about_title: "关于我",
-                about_desc: "我叫马庆森，是 <strong>北京邮电大学</strong> 人工智能专业的一名本科生。我对AI领域充满热情，尤其关注大语言模型、计算机视觉和数据科学。我的专业排名为 <strong>15/176</strong> (GPA: 3.72)，具备扎实的理论基础和丰富的项目实践经验。我乐于探索前沿技术，并致力于用技术解决实际问题，期待在人工智能领域做出自己的贡献。",
-                projects_title: "项目经历",
-                project1_title: "大模型防御攻击任务",
-                project1_brief: "针对大模型易受提示注入、越狱等攻击的问题，设计并迭代防御方案... [点击查看详情]",
-                project2_title: "宠物产品市场建模与业务优化",
-                project2_brief: "基于上市公司pidan的真实商业数据，进行市场建模与业务优化... [点击查看详情]",
-                project3_title: "Gaussian Enhancer for 3D Splatting",
-                project3_brief: "采用 diffusion + Gaussian splatting 方法实现高质量 3D 数字资产快速重建... [点击查看详情]",
-                project4_title: "DTGS: Low-Light 3D Reconstruction",
-                project4_brief: "探索在低光照条件下利用热红外成像进行3D场景重建，提升重建精度... [点击查看详情]",
-                experience_title: "创业经历",
-                exp1_title: "校园个性化信息服务系统 (析数科技)",
-                exp1_date: "2023 - 至今 | 项目负责人",
-                exp1_brief: "主导开发“析数”微信小程序，实现校园信息的个性化精准推送... [点击查看详情]",
-                exp2_title: "共享用工平台开发 (随程)",
-                exp2_date: "2023 - 至今 | 项目负责人",
-                exp2_brief: "设计并推进“随程”共享用工平台，解决企业灵活用工需求... [点击查看详情]",
-                research_title: "科研成果",
-                research1: "论文《GaussianEnhancer: A General Rendering Enhancer for Gaussian Splatting》，第二作者，已被 IEEE Xplore 收录。",
-                research2: "论文《DTGS: Low-Light 3D Reconstruction via Dual-Stage Illumination-Aware Thermal-Infrared Gaussian Splatting》，已提交 AAAI 审稿。",
-                research3: "专利《一种基于高斯重建的数字资产快速生成方法》，申请号：2024114614040。",
-                research4: "专利《黑盒大语言模型的安全检测方法及装置、设备、介质》，申请号：2025105091005。",
-                awards_title: "荣誉奖励",
-                award1: "全国大学生服务外包创新创业大赛一等奖 (教育部, 2024)",
-                award2: "中国国际大学生“互联网+”创新创业大赛一等奖 (创业赛道, 北京赛区, 2025)",
-                award3: "中国大学生“创新、创意及创业”挑战赛一等奖 (商业大数据, 北京赛区, 2025)",
-                award4: "全国大学生数学竞赛二等奖 (中国数学会, 2023)",
-                award5: "北京市大学生数学竞赛一等奖",
-                award6: "连续2学年获评校级奖学金 & 荣获【优秀学生干部】称号",
-                skills_title: "专业技能",
-                skill1: "机器学习 & 深度学习",
-                skill2: "自然语言处理 (NLP)",
-                skill3: "计算机视觉 (CV)",
-                skill4: "Python & C++",
-                skill5: "数据分析 & 建模",
-                skill6: "Git & GitHub",
-                contact_title: "联系我",
-                modal_p1_title: "大模型防御攻击任务",
-                modal_p1_desc1: "<strong>背景:</strong> 针对大模型易受提示注入、越狱攻击等安全威胁的问题, 研究防御方法, 提升模型鲁棒性。",
-                modal_p1_desc2: "<strong>我的工作:</strong> 结合 TrustLLM与Aligner 技术, 设计并迭代3个版本方案, 标注500条数据集并开展数据增强, 整体防御效果提升约14%。",
-                modal_p1_desc3: "<strong>成果:</strong> 全国大学生服务外包创新创业大赛一等奖；相关专利申请已获国家知识产权局受理。",
-                modal_p2_title: "宠物产品市场建模与业务优化",
-                modal_p2_desc1: "<strong>背景:</strong> 基于上市公司 pidan 的真实商业数据, 探索用户行为模式, 优化宠物产品线投资与推荐策略。",
-                modal_p2_desc2: "<strong>我的工作:</strong> 开展大规模数据收集与特征工程, 训练多模型用于客户细分、需求预测、推荐系统, 形成技术报告与商业洞察。",
-                modal_p2_desc3: "<strong>成果:</strong> 全国大学生“创新、创意与创业”挑战赛商业数据赛道(北京赛区)一等奖。",
-                modal_p3_title: "Gaussian Enhancer for 3D Splatting",
-                modal_p3_desc1: "<strong>研究方向:</strong> 本项目提出 'GaussianEnhancer'，一个通用的、与网络无关的后处理器，旨在解决高斯溅射（GS）模型渲染结果中普遍存在的模糊、噪点等瑕疵问题。",
-                modal_p3_desc2: "<strong>核心方法:</strong> 我们构建了一个GS风格的退化模拟器来复现渲染瑕疵。核心是一个空间信息融合（SIF）模块，它巧妙地结合了目标帧的深度信息与相邻原始帧的纹理细节，对退化的图像进行修复，从而显著提升渲染质量与几何细节。",
-                modal_p3_desc3: "<strong>贡献与成果:</strong> 该方法能有效提升多种主流GS模型在多个标准数据集上的渲染效果。相关论文已被国际顶级会议 <strong>IEEE ICASSP 2025</strong> 接收，并已申请相关专利。",
-                modal_p4_title: "DTGS: Low-Light 3D Reconstruction",
-                modal_p4_desc1: "<strong>研究方向:</strong> 为解决极低光照环境下三维场景重建的巨大挑战，本项目提出DTGS框架，一个利用热红外成像光照不变性的端到端重建方案。",
-                modal_p4_desc2: "<strong>核心方法:</strong> DTGS深度耦合了基于RetinexNet的热成像增强模块和3DGS重建管线。其核心创新包含一个用于适应光照变化的<strong>外观变换函数(ATF)</strong>、一个处理热成像伪影的<strong>热校正模块(TCM)</strong>，以及一个动态循环的联合优化训练策略。",
-                modal_p4_desc3: "<strong>贡献与成果:</strong> 我们构建了一个全新的、具有挑战性的低光照热成像多视图数据集。实验证明，DTGS在几何精度和视觉质量上均显著优于现有SOTA方法。相关论文已投稿至顶级会议 <strong>AAAI</strong>。",
-                modal_e1_title: "校园个性化信息服务系统 (析数科技)",
-                modal_e1_desc1: "<strong>概览:</strong> 主导开发“析数”微信小程序，利用推荐算法和大数据分析，向校内用户精准推送个性化信息。",
-                modal_e1_desc2: "<strong>我的职责:</strong> 全面负责项目，包括产品战略、技术指导和试点部署。在小规模测试中，系统显著提升了信息触达效率和用户满意度。",
-                modal_e1_desc3: "<strong>成果:</strong> 项目正在持续迭代，并逐步扩展到更多的校内应用场景。",
-                modal_e2_title: "共享用工平台开发 (随程)",
-                modal_e2_desc1: "<strong>背景:</strong> 为应对劳动力密集型企业面临的劳动力供需不匹配、流动成本高等问题，以及劳动者对多样化岗位的强烈需求，我领导设计并实施了“随程”共享用工平台。",
-                modal_e2_desc2: "<strong>我的职责:</strong> 领导整体项目战略和产品设计，完成了社会调研、需求分析和平台规划。设计了“劳动力互认模式”，并利用AI技术推动岗位的零样本分类，实现了高效的岗位匹配。同时，建立了企业评级和反馈机制，形成了监督和激励计划的闭环评估体系。",
-                modal_e2_desc3: "<strong>成果:</strong> 搭建了“随程”平台的产品原型和运营机制，验证了其可行性。开发了初步的智能岗位分类和推荐算法，提升了匹配效率和准确性，为企业、劳动者和区域经济创造了三方共赢的模式。"
-            }
-        };
+    <section class="wrap block" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading"><span class="zh">教育与经历</span><span class="en">Education &amp; experience</span></h2>
+      <ol class="timeline">
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#cap"/></svg>
+          <div>
+            <h3><span class="zh">香港中文大学</span><span class="en">The Chinese University of Hong Kong</span></h3>
+            <p class="zh">计算机科学与工程硕士（MPhil）在读</p>
+            <p class="en">MPhil in Computer Science and Engineering</p>
+          </div>
+          <div class="date">2026.08 – 2028.07 <span class="zh">（预计）</span><span class="en">(expected)</span></div>
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#cap"/></svg>
+          <div>
+            <h3><span class="zh">北京邮电大学</span><span class="en">Beijing University of Posts and Telecommunications</span></h3>
+            <p class="zh">人工智能工学学士</p>
+            <p class="en">BEng in Artificial Intelligence</p>
+          </div>
+          <div class="date">2022.09 – 2026.06</div>
+        </li>
+        <li>
+          <svg class="icon" aria-hidden="true"><use href="#briefcase"/></svg>
+          <div>
+            <h3><span class="zh">百度 · AIGC 实习生</span><span class="en">Baidu · AIGC Intern</span></h3>
+            <p class="zh">在北京参与文生图、文生视频模型研发，以及妙笔平台和智能体工作流的开发与集成。</p>
+            <p class="en">In Beijing, I worked on text-to-image and text-to-video models, the Miaobi platform and agent workflows for creative production.</p>
+          </div>
+          <div class="date">2025.09 – 2025.11</div>
+        </li>
+      </ol>
+      <details id="projects">
+        <summary><span class="zh">研究与实践项目</span><span class="en">Research and other projects</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <dl>
+          <dt class="zh">大语言模型安全与防御</dt><dt class="en">Language model security and defense</dt>
+          <dd class="zh">2023 年 7 月至 2025 年 4 月，我参与开发了三代提示注入与越狱防御方案，标注并增广了 500 余条样本，实测防御效果提高了 14%。</dd>
+          <dd class="en">From July 2023 to April 2025, I helped develop three generations of defenses against prompt injection and jailbreaks. We built a dataset of over 500 examples and improved measured defense effectiveness by 14%.</dd>
+          <dt class="zh">pidan · 宠物产品市场建模</dt><dt class="en">pidan · Market modeling for pet products</dt>
+          <dd class="zh">2024 至 2025 年，我用 pidan 的业务数据分析客户群体，预测产品需求，并训练推荐模型。</dd>
+          <dd class="en">In 2024 and 2025, I used pidan’s business data to segment customers, forecast product demand and train recommendation models.</dd>
+          <dt class="zh">析数科技 · 校园信息服务</dt><dt class="en">Xishu · Campus information service</dt>
+          <dd class="zh">主导开发“析数”微信小程序，负责产品设计、技术方案和校园试点。小程序根据用户偏好推荐校园信息。</dd>
+          <dd class="en">I led product design, engineering and the campus pilot for a WeChat mini program that recommends campus news based on student interests.</dd>
+          <dt class="zh">随程 · 共享用工平台</dt><dt class="en">Suicheng · Workforce sharing platform</dt>
+          <dd class="zh">带队调研企业和劳动者的用工需求，设计共享用工平台原型，并用零样本分类技术匹配岗位。</dd>
+          <dd class="en">I led research into the needs of employers and workers, designed a platform prototype and used zero-shot classification to match workers with jobs.</dd>
+        </dl>
+      </details>
+      <details id="skills">
+        <summary><span class="zh">专业技能与语言</span><span class="en">Skills and languages</span><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <dl>
+          <dt class="zh">编程与框架</dt><dt class="en">Programming and frameworks</dt>
+          <dd>Python, C++, PyTorch, TensorFlow</dd>
+          <dt class="zh">工具</dt><dt class="en">Tools</dt>
+          <dd>Linux, Git, GitHub, LaTeX, Markdown</dd>
+          <dt class="zh">语言</dt><dt class="en">Languages</dt>
+          <dd class="zh">普通话（母语）、英语（流利，雅思 7.0）</dd><dd class="en">Mandarin (native), English (fluent, IELTS 7.0)</dd>
+        </dl>
+      </details>
+    </section>
 
-        const btnEN = document.getElementById('lang-en');
-        const btnZH = document.getElementById('lang-zh');
+    <section class="wrap block" id="awards" aria-labelledby="awards-heading">
+      <h2 id="awards-heading"><span class="zh">荣誉奖项</span><span class="en">Honors &amp; awards</span></h2>
+      <ul class="awards">
+        <li>
+          <span class="date">2025</span>
+          <span class="zh">中国国际“互联网+”大学生创新创业大赛</span>
+          <span class="en">China International Internet+ Innovation &amp; Entrepreneurship Competition</span>
+          <strong class="zh">北京赛区一等奖</strong><strong class="en">First Prize, Beijing</strong>
+        </li>
+        <li>
+          <span class="date">2025</span>
+          <span class="zh">中国大学生“创新、创意及创业”挑战赛</span>
+          <span class="en">China College Students’ Innovation, Creativity and Entrepreneurship Challenge</span>
+          <strong class="zh">一等奖</strong><strong class="en">First Prize</strong>
+        </li>
+        <li>
+          <span class="date">2024</span>
+          <span class="zh">全国大学生服务外包创新创业大赛</span>
+          <span class="en">College Students’ Service Outsourcing Innovation Competition</span>
+          <strong class="zh">全国一等奖</strong><strong class="en">National First Prize</strong>
+        </li>
+        <li>
+          <span class="date">2023</span>
+          <span class="zh">全国大学生数学竞赛</span>
+          <span class="en">College Students’ Mathematics Competition</span>
+          <strong class="zh">全国二等奖、北京市一等奖</strong><strong class="en">National Second Prize, First Prize in Beijing</strong>
+        </li>
+        <li>
+          <span class="date">2022 – 2024</span>
+          <span class="zh">北京邮电大学</span>
+          <span class="en">Beijing University of Posts and Telecommunications</span>
+          <strong class="zh">校级奖学金、优秀学生干部</strong><strong class="en">University Scholarships, Outstanding Student Leader</strong>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-        function switchLanguage(lang) {
-            document.querySelectorAll('[data-lang-key]').forEach(el => {
-                const key = el.getAttribute('data-lang-key');
-                if (translations[lang][key]) {
-                    el.innerHTML = translations[lang][key];
-                }
-            });
-
-            if (lang === 'en') {
-                btnEN.classList.add('active');
-                btnZH.classList.remove('active');
-                document.documentElement.lang = 'en';
-            } else {
-                btnZH.classList.add('active');
-                btnEN.classList.remove('active');
-                document.documentElement.lang = 'zh-CN';
-            }
-        }
-
-        btnEN.addEventListener('click', () => switchLanguage('en'));
-        btnZH.addEventListener('click', () => switchLanguage('zh'));
-        
-    </script>
+  <footer id="contact">
+    <div class="wrap">
+      <h2><span class="zh">联系我</span><span class="en">Contact</span></h2>
+      <div class="contact-links">
+        <a href="mailto:qings.ma@gmail.com"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>qings.ma@gmail.com</a>
+        <a href="https://scholar.google.com/citations?user=Wn4cIDEAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#scholar"/></svg>Google Scholar</a>
+        <a href="https://github.com/maqinsgen" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+      </div>
+      <div class="end">
+        <small>© 2026 Qingsen Ma</small>
+        <a href="#home"><span class="zh">回到顶部</span><span class="en">Back to top</span><svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
